@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aloevera Juice – Rosette Organics</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+    :root {
+      --green: #2d6a4f;
+      --green-light: #52b788;
+      --orange: #e76f28;
+      --orange-light: #fff3ec;
+      --beige: #f9f5ef;
+    }
+
+    /* Announcement Bar */
+    .announcement-bar {
+      background: var(--green);
+      color: white;
+      font-size: 13px;
+      padding: 8px;
+      text-align: center;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    /* Swiper Thumbnails */
+    .thumbSwiper .swiper-slide-thumb-active img {
+      border-color: var(--orange) !important;
+      border-width: 2px;
+    }
+
+    /* Badge pills */
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0faf4;
+      border: 1px solid #b7e4c7;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 50px;
+    }
+
+    /* Pack Cards */
+    .pack-card {
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 16px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: white;
+      text-align: center;
+    }
+    .pack-card:hover { border-color: var(--orange); box-shadow: 0 4px 16px rgba(231,111,40,0.12); }
+    .pack-card.active { border-color: var(--orange); background: #fff8f3; }
+
+    /* Quantity Button */
+    .qty-btn {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1.5px solid #d1d5db;
+      background: #f3f4f6;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.15s;
+      user-select: none;
+    }
+    .qty-btn:hover { background: #e5e7eb; }
+
+    /* Sticky CTA */
+    .sticky-cta { position: sticky; bottom: 0; z-index: 30; }
+
+    /* Info Icons Row */
+    .info-strip {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #374151;
+      font-weight: 500;
+    }
+
+    /* Trust badges */
+    .trust-badge { text-align: center; }
+    .trust-badge i { font-size: 22px; color: var(--green); margin-bottom: 6px; }
+    .trust-badge p { font-size: 11px; color: #6b7280; font-weight: 500; }
+
+    /* Feature icons */
+    .feature-icon-box {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 8px; text-align: center;
+    }
+    .feature-icon-box .icon-wrap {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #f0faf4;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .feature-icon-box .icon-wrap img { width: 28px; height: 28px; object-fit: contain; }
+    .feature-icon-box p { font-size: 12px; color: #374151; font-weight: 600; max-width: 80px; line-height: 1.3; }
+
+    /* Accordion */
+    .accordion-item summary {
+      cursor: pointer;
+      padding: 14px 0;
+      font-weight: 600;
+      font-size: 15px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .accordion-item summary::after { content: '+'; font-size: 20px; color: var(--green); }
+    .accordion-item[open] summary::after { content: '−'; }
+    .accordion-item p { padding: 12px 0; font-size: 14px; color: #4b5563; line-height: 1.7; }
+
+    /* Scrolling announcement */
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-track { display: flex; animation: marquee 18s linear infinite; white-space: nowrap; }
+    .marquee-track span { padding: 0 32px; }
+
+    /* Nav dropdown */
+    .nav-dropdown { position: relative; }
+    .nav-dropdown .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      padding: 8px;
+      min-width: 180px;
+      z-index: 100;
+    }
+    .nav-dropdown:hover .dropdown-menu { display: block; }
+    .nav-dropdown .dropdown-menu a {
+      display: block; padding: 8px 14px; font-size: 14px;
+      color: #374151; border-radius: 8px; transition: background 0.1s;
+    }
+    .nav-dropdown .dropdown-menu a:hover { background: #f0faf4; color: var(--green); }
+  </style>
+</head>
+
+<body class="bg-white">
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar overflow-hidden">
+  <div class="marquee-track">
+    <span>🌿 First Order? 10% OFF – Code: FIRSTROSETTE</span>
+    <span>🚚 Free Delivery on Orders Above ₹399</span>
+    <span>✅ 100% Ayurvedic & Herbal Products</span>
+    <span>🌿 No Added Sugar or Preservatives</span>
+    <span>🌿 First Order? 10% OFF – Code: FIRSTROSETTE</span>
+    <span>🚚 Free Delivery on Orders Above ₹399</span>
+    <span>✅ 100% Ayurvedic & Herbal Products</span>
+    <span>🌿 No Added Sugar or Preservatives</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="bg-white border-t-4 sticky top-0 z-50 shadow-sm" style="border-color: var(--green);">
+  <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+
+    <!-- LOGO -->
+    <div class="flex items-center gap-2">
+  <img 
+    src="../Frontend/assests/images/logo_rosette.png" 
+    alt="logo" 
+    class="w-20 h-auto object-contain"
+  >
+</div>
+
+    <!-- MENU -->
+    <nav class="hidden md:flex items-center gap-7 text-gray-600 text-sm font-medium">
+      <a href="#" class="hover:text-green-700 transition">About</a>
+      <a href="#" class="hover:text-green-700 transition">Contact</a>
+
+      <div class="nav-dropdown">
+        <button class="flex items-center gap-1 hover:text-green-700 transition">
+          Blogs <i class="fa-solid fa-chevron-down text-xs ml-1"></i>
+        </button>
+        <div class="dropdown-menu">
+          <a href="#">Health & Wellness</a>
+          <a href="#">Skin & Hair Care</a>
+          <a href="#">Women's Wellness</a>
+          <a href="#">Immunity Wellness</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button class="flex items-center gap-1 hover:text-green-700 transition">
+          Products <i class="fa-solid fa-chevron-down text-xs ml-1"></i>
+        </button>
+        <div class="dropdown-menu">
+          <a href="#">Juices</a>
+          <a href="#">Joint Relief & Pain Care</a>
+          <a href="#">Digestive & Liver Health</a>
+          <a href="#">Weight Loss</a>
+          <a href="#">Kids Growth</a>
+        </div>
+      </div>
+
+      <a href="#" class="hover:text-green-700 transition">Shop By Concern</a>
+      <a href="#" class="hover:text-green-700 transition">My Account</a>
+    </nav>
+
+    <!-- CART + MOBILE -->
+    <div class="flex items-center gap-4">
+      <a href="#" class="hidden md:flex items-center gap-1 text-gray-600 hover:text-green-700 transition relative">
+        <i class="fa-solid fa-bag-shopping text-xl"></i>
+        <span class="absolute -top-1 -right-2 bg-orange-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">0</span>
+      </a>
+      <button class="md:hidden text-gray-700">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="max-w-7xl mx-auto px-6 pt-4 pb-2 text-xs text-gray-400 flex items-center gap-2">
+  <a href="#" class="hover:text-green-700">Home</a>
+  <i class="fa-solid fa-chevron-right text-gray-300"></i>
+  <a href="#" class="hover:text-green-700">Juices</a>
+  <i class="fa-solid fa-chevron-right text-gray-300"></i>
+  <span class="text-gray-600">Aloevera Juice</span>
+</div>
+
+<!-- MAIN PRODUCT AREA -->
+<div class="max-w-7xl mx-auto px-6 py-4 grid md:grid-cols-2 gap-12">
+
+  <!-- LEFT: IMAGE GALLERY -->
+  <div>
+    <div class="relative">
+      <!-- Badges over image -->
+      <div class="absolute top-4 left-4 z-10 flex flex-col gap-2">
+        <span class="text-xs font-bold px-3 py-1 rounded-full text-white" style="background:var(--green);">
+          <i class="fa-solid fa-leaf mr-1"></i> 100% Ayurvedic
+        </span>
+        <span class="text-xs font-bold px-3 py-1 rounded-full text-white bg-orange-500">
+          Save ₹8
+        </span>
+      </div>
+
+      <!-- MAIN SWIPER -->
+      <div class="swiper mySwiper bg-gray-50 rounded-2xl overflow-hidden" style="padding: 24px;">
+        <div class="swiper-wrapper">
+
+          <div class="swiper-slide flex justify-center items-center" style="min-height:360px;">
+            <img src="https://rosetteorganics.com/wp-content/uploads/2025/07/Untitled-design-6-450x450.webp"
+              alt="Aloevera Juice" class="max-h-80 object-contain drop-shadow-xl">
+          </div>
+
+          <div class="swiper-slide flex justify-center items-center" style="min-height:360px;">
+            <img src="https://rosetteorganics.com/wp-content/uploads/2025/07/Untitled-design-6-450x450.webp"
+              alt="Aloevera Juice" class="max-h-80 object-contain drop-shadow-xl">
+          </div>
+
+          <div class="swiper-slide flex justify-center items-center" style="min-height:360px;">
+            <img src="https://rosetteorganics.com/wp-content/uploads/2025/07/Untitled-design-6-450x450.webp"
+              alt="Aloevera Juice" class="max-h-80 object-contain drop-shadow-xl">
+          </div>
+
+        </div>
+        <!-- Prev / Next -->
+        <div class="swiper-button-next !text-green-700 !w-8 !h-8 after:!text-sm"></div>
+        <div class="swiper-button-prev !text-green-700 !w-8 !h-8 after:!text-sm"></div>
+      </div>
+
+      <!-- THUMBNAILS -->
+      <div class="swiper thumbSwiper mt-3 px-1">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide !w-20">
+            <img src="https://rosetteorganics.com/wp-content/uploads/2025/07/Untitled-design-6-450x450.webp"
+              class="w-20 h-20 object-cover border-2 border-gray-200 rounded-xl cursor-pointer transition hover:border-orange-400">
+          </div>
+          <div class="swiper-slide !w-20">
+            <img src="https://rosetteorganics.com/wp-content/uploads/2025/07/Untitled-design-6-450x450.webp"
+              class="w-20 h-20 object-cover border-2 border-gray-200 rounded-xl cursor-pointer transition hover:border-orange-400">
+          </div>
+          <div class="swiper-slide !w-20">
+            <img src="https://rosetteorganics.com/wp-content/uploads/2025/07/Untitled-design-6-450x450.webp"
+              class="w-20 h-20 object-cover border-2 border-gray-200 rounded-xl cursor-pointer transition hover:border-orange-400">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRUST BADGES -->
+    <div class="grid grid-cols-4 gap-3 mt-6 py-4 border-t border-b border-gray-100">
+      <div class="trust-badge">
+        <i class="fa-solid fa-truck-fast block"></i>
+        <p>Free Delivery<br>Above ₹399</p>
+      </div>
+      <div class="trust-badge">
+        <i class="fa-solid fa-shield-halved block"></i>
+        <p>100%<br>Ayurvedic</p>
+      </div>
+      <div class="trust-badge">
+        <i class="fa-solid fa-rotate-left block"></i>
+        <p>Easy<br>Returns</p>
+      </div>
+      <div class="trust-badge">
+        <i class="fa-solid fa-ban block"></i>
+        <p>No Sugar<br>Added</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: PRODUCT INFO -->
+  <div>
+
+    <!-- TITLE -->
+    <h1 class="text-3xl font-bold leading-tight" style="color:#1a1a2e;">Aloevera Juice</h1>
+    <p class="text-gray-500 mt-1 text-base">with Amla & Brahmi for Digestion, Glow & Relaxation</p>
+
+    <!-- RATING -->
+    <div class="flex items-center gap-2 mt-3">
+      <div class="flex gap-0.5">
+        <i class="fa-solid fa-star text-orange-400 text-sm"></i>
+        <i class="fa-solid fa-star text-orange-400 text-sm"></i>
+        <i class="fa-solid fa-star text-orange-400 text-sm"></i>
+        <i class="fa-solid fa-star text-orange-400 text-sm"></i>
+        <i class="fa-solid fa-star-half-stroke text-orange-400 text-sm"></i>
+      </div>
+      <span class="font-semibold text-sm">4.7</span>
+      <span class="text-gray-400 text-sm">| 8,335 Reviews</span>
+    </div>
+
+    <!-- PRICE -->
+    <div class="mt-4">
+      <p class="text-xs text-gray-400 uppercase tracking-wide">MRP (Inclusive of taxes)</p>
+      <div class="flex items-baseline gap-3 mt-1">
+        <h2 class="text-3xl font-bold" style="color:#1a1a2e;">₹342</h2>
+        <span class="line-through text-gray-400 text-lg">₹350</span>
+        <span class="text-sm font-semibold text-orange-500 bg-orange-50 px-2 py-0.5 rounded">Save ₹8</span>
+      </div>
+    </div>
+
+    <!-- INFO STRIP -->
+    <div class="flex flex-wrap gap-3 mt-4">
+      <div class="info-strip flex-1 min-w-fit">
+        <i class="fa-solid fa-truck-fast text-green-600"></i>
+        Free Delivery Above ₹399
+      </div>
+      <div class="info-strip flex-1 min-w-fit">
+        <i class="fa-solid fa-leaf text-green-600"></i>
+        100% Ayurvedic & Herbal
+      </div>
+    </div>
+
+    <!-- FEATURE ICONS -->
+    <div class="grid grid-cols-4 gap-3 mt-5">
+      <div class="feature-icon-box">
+        <div class="icon-wrap">
+          <i class="fa-solid fa-fire-flame-curved text-green-600 text-xl"></i>
+        </div>
+        <p>Improves Digestion</p>
+      </div>
+      <div class="feature-icon-box">
+        <div class="icon-wrap">
+          <i class="fa-solid fa-droplet text-green-600 text-xl"></i>
+        </div>
+        <p>Detoxifies Body</p>
+      </div>
+      <div class="feature-icon-box">
+        <div class="icon-wrap">
+          <i class="fa-solid fa-face-smile text-green-600 text-xl"></i>
+        </div>
+        <p>Promotes Skin Glow</p>
+      </div>
+      <div class="feature-icon-box">
+        <div class="icon-wrap">
+          <i class="fa-solid fa-shield text-green-600 text-xl"></i>
+        </div>
+        <p>Boosts Immunity</p>
+      </div>
+    </div>
+
+    <!-- EARN POINTS -->
+    <div class="mt-5 flex items-center gap-2 bg-green-50 border border-green-200 rounded-xl px-4 py-3 text-sm">
+      <i class="fa-solid fa-seedling text-green-600"></i>
+      <span class="text-green-800 font-medium">Earn upto <strong>10 Rosette Points</strong> on this purchase</span>
+      <i class="fa-regular fa-circle-question text-green-400 ml-auto"></i>
+    </div>
+
+    <!-- SIZE / PACK SELECTION -->
+    <div class="mt-6">
+      <p class="font-semibold text-gray-700 mb-3">Select Pack</p>
+      <div class="grid grid-cols-3 gap-3" id="packOptions">
+
+        <!-- PACK 1 -->
+        <div class="pack-card active" onclick="selectPack(this, '₹342', '₹350', 'Save ₹8')">
+          <p class="text-xs font-semibold text-gray-500 mb-1">Starter Pack</p>
+          <img src="https://rosetteorganics.com/wp-content/uploads/2025/07/Untitled-design-6-450x450.webp"
+            class="w-14 mx-auto my-2 object-contain">
+          <p class="font-bold text-base" style="color:#1a1a2e;">₹342</p>
+          <p class="text-xs text-gray-400 line-through">₹350</p>
+          <p class="text-xs text-orange-500 font-semibold mt-0.5">500ml × 1</p>
+          <p class="text-xs text-orange-500 font-bold">Save ₹8</p>
+          <button class="mt-2 w-full text-white text-xs font-semibold py-1.5 rounded-lg" style="background:var(--orange);">
+            <i class="fa-solid fa-bag-shopping mr-1"></i>Beginner Friendly
+          </button>
+        </div>
+
+        <!-- PACK 2 -->
+        <div class="pack-card" onclick="selectPack(this, '₹833', null, null)">
+          <p class="text-xs font-semibold text-gray-500 mb-1">1 Month Pack</p>
+          <img src="https://rosetteorganics.com/wp-content/uploads/2025/07/Untitled-design-6-450x450.webp"
+            class="w-14 mx-auto my-2 object-contain">
+          <p class="font-bold text-base" style="color:#1a1a2e;">₹833</p>
+          <p class="text-xs text-orange-500 font-semibold mt-0.5">500ml × 2</p>
+          <p class="text-xs text-orange-500 font-bold">Save ₹10</p>
+          <button class="mt-2 w-full text-white text-xs font-semibold py-1.5 rounded-lg" style="background:var(--orange);">
+            <i class="fa-solid fa-bag-shopping mr-1"></i>Super Saver
+          </button>
+        </div>
+
+        <!-- PACK 3 -->
+        <div class="pack-card" onclick="selectPack(this, '₹2,500', null, null)">
+          <p class="text-xs font-semibold text-gray-500 mb-1">3 Month Pack</p>
+          <img src="https://rosetteorganics.com/wp-content/uploads/2025/07/Untitled-design-6-450x450.webp"
+            class="w-14 mx-auto my-2 object-contain">
+          <p class="font-bold text-base" style="color:#1a1a2e;">₹2,500</p>
+          <p class="text-xs text-orange-500 font-semibold mt-0.5">500ml × 6</p>
+          <p class="text-xs text-orange-500 font-bold">Save ₹440</p>
+          <button class="mt-2 w-full text-white text-xs font-semibold py-1.5 rounded-lg" style="background:#2d6a4f;">
+            <i class="fa-solid fa-star mr-1"></i>Free Consultation
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- QUANTITY -->
+    <div class="mt-6">
+      <p class="font-semibold text-gray-700 mb-2">Quantity</p>
+      <div class="flex items-center gap-0 rounded-xl overflow-hidden border border-gray-200 w-fit">
+        <button id="decrease" class="qty-btn rounded-none">−</button>
+        <span id="quantity" class="px-6 py-2 font-semibold text-base border-l border-r border-gray-200">1</span>
+        <button id="increase" class="qty-btn rounded-none">+</button>
+      </div>
+    </div>
+
+    <!-- CTA BUTTONS -->
+    <div class="flex gap-3 mt-6 sticky-cta bg-white pb-4">
+      <button class="flex-1 flex items-center justify-center gap-2 font-semibold py-3.5 rounded-xl text-white transition-all duration-150 active:scale-95 hover:opacity-90"
+        style="background:var(--orange);">
+        <i class="fa-solid fa-bag-shopping"></i>
+        ADD TO CART
+      </button>
+      <button class="flex-1 flex items-center justify-center gap-2 font-semibold py-3.5 rounded-xl text-white transition-all duration-150 active:scale-95 hover:opacity-90"
+        style="background:var(--green);">
+        <i class="fa-solid fa-bolt"></i>
+        BUY NOW
+      </button>
+    </div>
+
+    <!-- INGREDIENTS -->
+    <div class="mt-2 p-4 rounded-xl" style="background:var(--beige);">
+      <p class="text-sm font-semibold text-gray-700 mb-1">🌿 Key Ingredients</p>
+      <p class="text-sm text-gray-600">AloeVera · Amla · Panchtulsi · Shankpushpi · Brahmi</p>
+      <p class="text-xs text-gray-400 mt-2">Suitable for Men & Women · Net Quantity: 500ml · No Added Sugar</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- PRODUCT DETAILS SECTION -->
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+  <!-- About Section -->
+  <div class="grid md:grid-cols-2 gap-10 items-start">
+    <div>
+      <h2 class="text-2xl font-bold mb-4" style="color:var(--green);">About This Product</h2>
+      <p class="text-gray-600 text-sm leading-relaxed mb-4">
+        Rosette Organics' Aloevera Juice is a refreshing Ayurvedic blend made from Aloevera, Amla, Panchtulsi, Shankpushpi, and Brahmi — five powerful herbs known for their benefits in digestion, skin health, mental calmness, and overall wellness.
+      </p>
+      <p class="text-gray-600 text-sm leading-relaxed">
+        This juice is designed to keep your stomach cool, your skin clear, and your mind stress-free. With no added sugar or preservatives, it fits easily into your daily routine for balanced energy and inner cleansing.
+      </p>
+    </div>
+
+    <!-- Key Benefits -->
+    <div>
+      <h2 class="text-2xl font-bold mb-4" style="color:var(--green);">Key Benefits</h2>
+      <div class="space-y-3">
+        <div class="flex items-start gap-3">
+          <i class="fa-solid fa-circle-check mt-0.5" style="color:var(--green);"></i>
+          <div>
+            <p class="font-semibold text-sm text-gray-800">Improves Digestion</p>
+            <p class="text-xs text-gray-500">Soothes the gut, reduces acidity, and supports bowel regularity.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <i class="fa-solid fa-circle-check mt-0.5" style="color:var(--green);"></i>
+          <div>
+            <p class="font-semibold text-sm text-gray-800">Detoxifies the Body</p>
+            <p class="text-xs text-gray-500">Aloevera helps flush out toxins and keeps your system clean.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <i class="fa-solid fa-circle-check mt-0.5" style="color:var(--green);"></i>
+          <div>
+            <p class="font-semibold text-sm text-gray-800">Promotes Skin Glow</p>
+            <p class="text-xs text-gray-500">Amla and Aloevera nourish the skin from within for a natural glow.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <i class="fa-solid fa-circle-check mt-0.5" style="color:var(--green);"></i>
+          <div>
+            <p class="font-semibold text-sm text-gray-800">Boosts Immunity</p>
+            <p class="text-xs text-gray-500">Panchtulsi and Amla strengthen the body's natural defense system.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <i class="fa-solid fa-circle-check mt-0.5" style="color:var(--green);"></i>
+          <div>
+            <p class="font-semibold text-sm text-gray-800">Supports Mental Calmness</p>
+            <p class="text-xs text-gray-500">Brahmi and Shankpushpi reduce stress and help with better focus.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <i class="fa-solid fa-circle-check mt-0.5" style="color:var(--green);"></i>
+          <div>
+            <p class="font-semibold text-sm text-gray-800">Cools the Body</p>
+            <p class="text-xs text-gray-500">Provides a natural cooling effect, especially in hot weather.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ingredients Deep Dive -->
+  <div class="mt-12">
+    <h2 class="text-2xl font-bold mb-6 text-center" style="color:var(--green);">What's Inside</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="text-center p-5 rounded-2xl border border-green-100" style="background:#f0faf4;">
+        <div class="text-3xl mb-2">🌱</div>
+        <p class="font-bold text-sm text-gray-800">Aloevera</p>
+        <p class="text-xs text-gray-500 mt-1">Soothes stomach, supports digestion & detoxifies the body.</p>
+      </div>
+      <div class="text-center p-5 rounded-2xl border border-green-100" style="background:#f0faf4;">
+        <div class="text-3xl mb-2">🍃</div>
+        <p class="font-bold text-sm text-gray-800">Brahmi</p>
+        <p class="text-xs text-gray-500 mt-1">Enhances memory, reduces stress & supports brain function.</p>
+      </div>
+      <div class="text-center p-5 rounded-2xl border border-green-100" style="background:#f0faf4;">
+        <div class="text-3xl mb-2">🍋</div>
+        <p class="font-bold text-sm text-gray-800">Amla</p>
+        <p class="text-xs text-gray-500 mt-1">Rich in Vitamin C, boosts immunity & improves skin health.</p>
+      </div>
+      <div class="text-center p-5 rounded-2xl border border-green-100" style="background:#f0faf4;">
+        <div class="text-3xl mb-2">🌿</div>
+        <p class="font-bold text-sm text-gray-800">Panchtulsi</p>
+        <p class="text-xs text-gray-500 mt-1">Strengthens immunity & protects against seasonal illnesses.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to Use -->
+  <div class="mt-12 p-6 rounded-2xl" style="background:var(--beige);">
+    <h2 class="text-xl font-bold mb-4" style="color:var(--green);">How to Use</h2>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0" style="background:var(--green);">1</div>
+        <p class="text-sm text-gray-600">Take 15–30 ml of Aloevera Juice</p>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0" style="background:var(--green);">2</div>
+        <p class="text-sm text-gray-600">Mix with equal amount of water or drink directly</p>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0" style="background:var(--green);">3</div>
+        <p class="text-sm text-gray-600">Consume on an empty stomach every morning for best results</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ Accordion -->
+  <div class="mt-12">
+    <h2 class="text-2xl font-bold mb-4" style="color:var(--green);">Frequently Asked Questions</h2>
+    <div class="divide-y divide-gray-100">
+
+      <details class="accordion-item">
+        <summary>Can I drink Aloevera Juice every day?</summary>
+        <p>Yes, it's safe for daily use. It supports digestion, skin health, and natural detox with no harmful additives.</p>
+      </details>
+
+      <details class="accordion-item">
+        <summary>Does it help with acidity or constipation?</summary>
+        <p>Yes, Aloevera has a soothing effect on the stomach and helps regulate bowel movements and reduces acidity naturally.</p>
+      </details>
+
+      <details class="accordion-item">
+        <summary>Is this juice good for skin and hair?</summary>
+        <p>Absolutely. Amla and Aloevera help improve skin glow and hair strength from within when consumed regularly.</p>
+      </details>
+
+      <details class="accordion-item">
+        <summary>What is the best time to take it?</summary>
+        <p>Take it on an empty stomach in the morning for best results. You can also take it in the evening if preferred.</p>
+      </details>
+
+      <details class="accordion-item">
+        <summary>Is it safe for diabetics?</summary>
+        <p>Yes, the juice has no added sugar or sweeteners, making it suitable for diabetics. Still, consult your doctor if needed.</p>
+      </details>
+
+      <details class="accordion-item">
+        <summary>How long before I see results?</summary>
+        <p>Most users notice improvement in digestion, skin clarity, and energy within 1–2 weeks of regular use.</p>
+      </details>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="mt-10 border-t border-gray-100 bg-gray-50 py-8">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+    <div class="flex items-center gap-2">
+  <img 
+    src="../Frontend/assests/images/logo_rosette.png" 
+    alt="logo" 
+    class="w-20 h-auto object-contain"
+  >
+</div>
+    <p>© 2025 Rosette Organics. All rights reserved.</p>
+    <div class="flex gap-4">
+      <a href="#" class="hover:text-green-700">Privacy Policy</a>
+      <a href="#" class="hover:text-green-700">Terms</a>
+      <a href="#" class="hover:text-green-700">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+  // Swipers
+  const thumbSwiper = new Swiper(".thumbSwiper", {
+    spaceBetween: 12,
+    slidesPerView: 3,
+    freeMode: true,
+    watchSlidesProgress: true,
+  });
+
+  const mainSwiper = new Swiper(".mySwiper", {
+    spaceBetween: 10,
+    loop: true,
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    thumbs: { swiper: thumbSwiper },
+  });
+
+  // Quantity
+  let qty = 1;
+  const quantityEl = document.getElementById("quantity");
+  document.getElementById("increase").addEventListener("click", () => {
+    qty++;
+    quantityEl.textContent = qty;
+  });
+  document.getElementById("decrease").addEventListener("click", () => {
+    if (qty > 1) { qty--; quantityEl.textContent = qty; }
+  });
+
+  // Pack Selection
+  function selectPack(el, price, oldPrice, save) {
+    document.querySelectorAll('.pack-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
